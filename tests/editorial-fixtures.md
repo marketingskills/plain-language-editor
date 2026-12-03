@@ -17,4 +17,9 @@ These examples cover judgment calls that **cannot** be safely checked with regul
 | A source marker attached to a numeric claim. | Flag the residue; verify that claim before removing the citation. | Dropping support for an assertion while polishing. |
 | A draft with two unrelated points and no main message. | Report the missing spine before line-level polish. | Pretending surface pattern fixes repair structure. |
 
+| "Advertised, not transacted." followed by a public-list-price explanation. | H-01: delete the fragment; preserve all price exclusions in complete sentences. | Losing the scope of the data or implying transaction prices. |
+| "Not a prediction. A measurement." followed by the evidence. | H-01: state the evidence directly in a full sentence. | Replacing one rhetorical fragment with another. |
+| "The figures are estimates, not direct measurements." | Keep the complete sentence if accurate and natural. | Banning all contrasts or the word "not". |
+| "Estimated price" as a table header. | Keep the functional label. | Turning useful labels into verbose sentences. |
+
 The CLI tests check only a conservative subset of the above. These manual examples are intentional acceptance criteria for the agent, not proof that all 120 patterns can be identified mechanically.
