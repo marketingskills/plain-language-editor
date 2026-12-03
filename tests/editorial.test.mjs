@@ -113,3 +113,28 @@ test('skill keeps all seven moves, detect mode, voice safety and the full refere
   assert.match(readme, /Optional command-line preflight/);
   assert.match(readme, /never estimates whether AI wrote the text/);
 });
+
+test('H-01 catches plain and formatted contrastive fragments without banning complete contrasts', () => {
+  const inputs = [
+    'Advertised, not transacted. Each price is a public list price.',
+    '- **Advertised, not transacted.** Each price is a public list price.',
+    'Estimated, not measured.',
+    '1. **Observed, not predicted.** The figures come from recorded sales.'
+  ];
+  for (const input of inputs) {
+    const matches = auditText(input).findings.filter(f => f.id === 'H-01');
+    assert.equal(matches.length, 1, input);
+    assert.equal(matches[0].line, 1);
+  }
+  for (const input of [
+    'Each price is advertised, not transacted.',
+    'The figures are estimates, not direct measurements.',
+    'We sell apples, not oranges.',
+    '## Advertised prices',
+    'Estimated price',
+    '~~~text\nAdvertised, not transacted.\n~~~'
+  ]) {
+    assert.equal(auditText(input).findings.filter(f => f.id === 'H-01').length, 0, input);
+  }
+  assert.match(skill, /Never lead with a rhetorical sentence fragment \(H-01\)/);
+});

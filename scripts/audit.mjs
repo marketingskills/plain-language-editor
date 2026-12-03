@@ -13,11 +13,20 @@ const entries = catalog.categories.flatMap(category =>
   category.patterns.map(pattern => ({ ...pattern, category: category.name }))
 );
 const byId = new Map(entries.map(pattern => [pattern.id, pattern]));
+// Local house rules are separate from the attributed 120-pattern catalogue.
+byId.set('H-01', {
+  category: 'House style',
+  name: 'Rhetorical contrastive fragment',
+  better: 'State the fact in a complete natural sentence with an explicit subject and main verb; merge redundant lead-ins.'
+});
 
 // Conservative recognisers only. No contextual, rhetorical or structural
 // rules here: they require an editor, not a regex. Never match vague words
 // such as "key", "quietly", "landscape" or "leverage" in isolation.
 const RULES = [
+  // Narrow preflight: one-word contrastive lead-ins, optionally bold or in a list.
+  // Longer variants and grammatical/contextual exceptions need editorial review.
+  { id: 'H-01', re: /^\s*(?:(?:[-*+]|\d+\.)\s+)?(?:\*\*|__|\*|_)?[A-Za-z][A-Za-z-]*,\s+not\s+[A-Za-z][A-Za-z-]*(?:[ \t]+[A-Za-z][A-Za-z-]*){0,4}\.(?:\*\*|__|\*|_)?(?=\s|$)/gi },
   { id: 'V-01', re: /\bdelv(?:e|es|ed|ing)\b/gi },
   { id: 'V-03', re: /\b(?:a testament to|a beacon of)\b/gi },
   { id: 'V-07', re: /\butiliz(?:e|es|ed|ing|ation)\b/gi },
@@ -49,7 +58,7 @@ const RULES = [
   { id: 'L-12', re: /\b(?:no fluff,? just value|straight to the point|real talk)\b/gi }
 ];
 for (const rule of RULES) {
-  if (!byId.has(rule.id)) throw new Error('Unknown FeedHive pattern ID: ' + rule.id);
+  if (!byId.has(rule.id)) throw new Error('Unknown pattern ID: ' + rule.id);
 }
 
 function proseLine(line) {

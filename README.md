@@ -32,7 +32,7 @@ The skill edits in a fixed order, two document-level moves first, then five at t
 6. **Audit every claim for truth and overclaim**: scale claims to what was actually done; name sources or drop them; make numbers say exactly what they count.
 7. **Check the document doesn't contradict itself**: hold each claim in memory across the whole piece and surface every contradiction.
 
-Plus a **plain-word swap table** (utilize → use, facilitate → help), **sentence-rhythm guidance** (~15-20 words, one idea per sentence, active voice), and a hard rule to **never use em dashes**.
+Plus a **plain-word swap table** (utilize → use, facilitate → help), **sentence-rhythm guidance** (~15-20 words, one idea per sentence, active voice), and hard house rules to **never use em dashes or rhetorical sentence fragments**. H-01 bans fragment-led contrasts such as `Advertised, not transacted.` followed by an explanatory sentence. State the facts in complete natural sentences instead; functional UI labels and meaningful grammatical contrasts remain allowed.
 
 ## A second pass: systematic, not mechanical
 
@@ -55,7 +55,7 @@ node scripts/audit.mjs draft.md --json
 cat draft.md | node scripts/audit.mjs --stdin
 ```
 
-This reports exact line numbers, excerpts, pattern IDs and clusters of multiple findings in one paragraph. It never estimates whether AI wrote the text.
+This includes a conservative H-01 check for short contrastive fragments in prose. It reports exact line numbers, excerpts, pattern IDs and clusters of multiple findings in one paragraph. It never estimates whether AI wrote the text.
 
 ### Maintaining the catalogue
 

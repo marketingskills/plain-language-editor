@@ -8,7 +8,7 @@ description: |
   patterns without a rewrite. Goes beyond surface AI-tells: it strips notes-to-the-
   reader and meta-headings, forces every sentence into clear subject-verb-object,
   defines or deletes undefined jargon, audits each claim for truth and internal
-  consistency, cuts length hard, and cuts named AI-slop patterns (banned words,
+  consistency, cuts length hard, and cuts named AI-slop patterns (rhetorical sentence fragments, banned words,
   colon reveals, fake-profound kickers, weasel attribution) while preserving the
   writer's real voice. Pairs with the humanizer skill (which handles AI vocabulary
   and style tells); run this for comprehension, substance, trust, and voice.
@@ -76,6 +76,21 @@ The most common AI failure under the polish is a sentence with no real subject o
 - **No floating nouns.** "62,637 papers across two quarters, classified by an open method." That has no main verb about the papers. Give it one: "We read 62,637 papers from two quarters and sorted each one by hand-checkable rules."
 
 Read each sentence and ask: *Could I draw a stick figure doing this?* Who is the actor, what's the action, what's it done to. If you can't, the sentence is decoration.
+
+### 3a. Never lead with a rhetorical sentence fragment (H-01)
+
+In public-facing prose, ban contrastive fragments and fragment-led exposition. Do not write an isolated fragment such as "Advertised, not transacted." or "Not a prediction. A measurement." followed by a sentence explaining it. Bold text, bullet formatting and a line break do not make a fragment acceptable.
+
+State the fact directly in a complete natural sentence with an explicit subject and a main verb. Combine a redundant fragment with its explanation; if two distinct facts remain, use two complete sentences. Preserve every factual qualifier. Do not replace the fragment with a colon reveal, another slogan or a vague pronoun.
+
+- Before: **Advertised, not transacted.** Each price is a public list price, not a closed sale, a negotiated account rate or a delivered cost.
+- After: Each price is a publicly listed price. The figures do not represent completed sales, negotiated account rates or delivered costs.
+- Before: **Estimated, not measured.** The forecast uses a model.
+- After: The forecast uses model estimates rather than direct measurements.
+- Before: **Not a prediction. A measurement.** The figures come from recorded sales.
+- After: The figures come from recorded sales.
+
+Normal descriptive headings, table labels, navigation labels and other functional UI microcopy may be short phrases. Do not ban meaningful contrasts within complete sentences. Do not alter direct quotations. The ban applies to rhetorical fragments used as prose, even within bullets or visually styled lead-ins, and is a mandatory house rule in both edit and detect modes. The CLI flags narrow, high-confidence candidates; the editor must catch other grammatical variants and confirm context.
 
 ### 4. Define the jargon or delete it
 
@@ -213,7 +228,7 @@ Before editing, identify 3-5 genuine signals of voice: vocabulary, cadence, blun
 - **Context-dependent signal:** a rhetorical question, rule of three, metaphor, short paragraph, bold emphasis, or technical word may be exactly right. Keep it if it improves communication or carries the author's voice.
 - **Cluster priority:** multiple patterns in one paragraph, or the same habit throughout a document, matter more than an isolated example. Review those first. Never declare text AI-written on this basis.
 - **Fact priority:** no rewrite may invent a statistic, source, actor, cause, outcome, guarantee or quotation. If removing a cliché would obscure the fact, preserve the fact and explain the choice.
-- **Existing house style:** the separate "Never use em dashes" rule below still applies to revised copy. Do not turn the other 119 patterns into absolute bans.
+- **Existing house style:** the no-em-dash rule and H-01 (rhetorical sentence fragments) are mandatory in revised copy. Other catalogue patterns remain contextual.
 
 High-value checks even without the full reference: chatbot preambles and sign-offs (B), vague assertions and invented specifics (C), repeated one-line paragraphs and identical sentence rhythms (R), dramatic question-and-answer or false contrasts (S), overloaded jargon and inflated verbs (V/P), decorative formatting (F), and social-media engagement bait (L).
 
