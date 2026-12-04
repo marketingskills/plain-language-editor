@@ -25,3 +25,15 @@ jobs:
         run: |
           printf "It's worth noting that this changes everything.\n" | node scripts/audit.mjs --stdin --json > /tmp/editorial.json
           node -e "const r = require('/tmp/editorial.json'); if (!r.findings.some(f => f.id === 'P-01')) process.exit(1)"
+
+  nlp:
+    name: NLP and SEO regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-nlp.txt
+      - run: python -m pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - run: python -m unittest discover -s tests -p 'test_plainlint.py'
