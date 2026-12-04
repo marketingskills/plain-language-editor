@@ -57,6 +57,21 @@ cat draft.md | node scripts/audit.mjs --stdin
 
 This includes a conservative H-01 check for short contrastive fragments in prose. It reports exact line numbers, excerpts, pattern IDs and clusters of multiple findings in one paragraph. It never estimates whether AI wrote the text.
 
+### Offline NLP and SEO writing gate
+
+Install the pinned direct dependencies and English parser:
+
+```sh
+python -m pip install -r requirements-nlp.txt
+python -m pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+python scripts/plainlint.py rendered.html --seo --json
+python -m unittest discover -s tests -p 'test_plainlint.py'
+```
+
+The checker audits HTML prose, Markdown or text. Hard errors include rhetorical contrast fragments, prose label-and-colon lead-ins and em dashes. Warnings cover possible sentence fragments, absolute wording, repetition and numeric facts without clear subjects or predicates. The SEO profile reports candidate fact statements; it cannot verify their truth. Optional local embeddings require `requirements-embeddings.txt` and `--embedding-model /path/to/local/model`. Use `--fail-on-warning` only after calibration; intentional repeats can be scoped with `--allow-repeat`. Run the original Node preflight separately for the existing pattern catalogue.
+
+See [the SEO writing contract](references/seo-fact-extractability.md) for integration guidance and limitations.
+
 ### Maintaining the catalogue
 
 ```sh
