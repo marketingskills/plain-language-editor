@@ -19,6 +19,6 @@ The entity is R-410A, the relationship is cost, the value is $10 per pound. The 
 
 ## Build gate
 
-Run the existing Node preflight and the NLP checker on actual rendered pages, not only templates. Test populated, empty, stale and error states. The NLP CLI exits 1 on hard violations; use --fail-on-warning only after calibrating against a representative corpus. Never weaken a rule or add a broad exclusion just to pass a build. Review warnings, record narrow justified exceptions, and keep regression fixtures for both accepted and rejected examples.
+Run the [Plainlint SEO profile](plainlint.md) against rendered responses from populated, empty, stale and error states. Fix hard errors and record the disposition of contextual findings. Keep a distinct deterministic check for the observed or computed numbers, model provenance and claim scope.
 
-The optional embedding model must be supplied as a local directory. Similarity indicates a candidate for review, not proof of repetition. No model verifies facts, citations, causality or Google ranking eligibility. The current CLI reports candidate subjects and predicates for numeric sentences, not a complete knowledge graph.
+The parser accepts definitions, intransitive predicates, natural passive voice and ordinary contrasts. It extracts candidates without supplying omitted terms. Use configuration to mark the sentences and structured answers that matter to the query.

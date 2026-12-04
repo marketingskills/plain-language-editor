@@ -1,0 +1,260 @@
+[
+  {
+    "rule": "H-01",
+    "rejected": "Advertised, not transacted.",
+    "accepted": "The figures represent advertised prices, not completed sales.",
+    "explanation": "A contrast needs a main clause.",
+    "expected_severity": "error",
+    "role": "prose"
+  },
+  {
+    "rule": "H-01",
+    "rejected": "Estimated, not measured.",
+    "accepted": "The figures come from a model rather than from measurements at the beach.",
+    "explanation": "Name the origin of the figures.",
+    "expected_severity": "error",
+    "role": "prose"
+  },
+  {
+    "rule": "H-01",
+    "rejected": "Not a prediction. A measurement.",
+    "accepted": "The chart shows measurements taken in the field.",
+    "explanation": "Make the relationship explicit in a sentence.",
+    "expected_severity": "error",
+    "role": "prose"
+  },
+  {
+    "rule": "H-02",
+    "rejected": "The model estimates pressure — see the source.",
+    "accepted": "The model estimates pressure. See the source.",
+    "explanation": "Use ordinary sentence punctuation.",
+    "expected_severity": "error",
+    "role": "prose"
+  },
+  {
+    "rule": "H-03",
+    "rejected": "Condition: benchmarks compare virgin cylinders only.",
+    "accepted": "The benchmark covers virgin cylinders.",
+    "explanation": "Use labels in the table and full sentences in prose.",
+    "expected_severity": "error",
+    "role": "prose"
+  },
+  {
+    "rule": "H-04",
+    "rejected": "The key takeaway: prices vary.",
+    "accepted": "Prices vary by seller.",
+    "explanation": "State the finding.",
+    "expected_severity": "error",
+    "role": "prose"
+  },
+  {
+    "rule": "H-04",
+    "rejected": "This is where it gets interesting.",
+    "accepted": "Three sellers changed their prices.",
+    "explanation": "State the observation.",
+    "expected_severity": "error",
+    "role": "prose"
+  },
+  {
+    "rule": "H-05",
+    "rejected": "In today’s fast-paced world, prices vary.",
+    "accepted": "Prices vary from day to day.",
+    "explanation": "Delete the generic lead-in.",
+    "expected_severity": "error",
+    "role": "prose"
+  },
+  {
+    "rule": "H-06",
+    "rejected": "R-410A costs $X per pound.",
+    "accepted": "R-410A had a median advertised price of $10.40 per pound in the US on December 4, 2026.",
+    "explanation": "Use a verified value from the benchmark. This fixture uses illustrative data.",
+    "expected_severity": "error",
+    "role": "prose"
+  },
+  {
+    "rule": "H-07",
+    "rejected": "The benchmark payload is stale.",
+    "accepted": "The benchmark is older than three days.",
+    "explanation": "Explain the reader-visible state.",
+    "expected_severity": "error",
+    "role": "prose"
+  },
+  {
+    "rule": "H-08",
+    "rejected": "For context. Sellers advertise the same cylinder size.",
+    "accepted": "The sellers advertise cylinders of the same size.",
+    "explanation": "Give the opening a predicate.",
+    "expected_severity": "error",
+    "role": "prose"
+  },
+  {
+    "rule": "G-01",
+    "rejected": "Several comparable cylinders in one market.",
+    "accepted": "Several comparable cylinders are available in this market.",
+    "explanation": "The finite main predicate completes the thought.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": "G-02",
+    "rejected": "Sells cylinders online.",
+    "accepted": "The supplier sells cylinders online.",
+    "explanation": "Identify who sells the cylinders.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": "G-03",
+    "rejected": "That is the median.",
+    "accepted": "The median is ten dollars per pound.",
+    "explanation": "Name the price measure.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": "G-04",
+    "rejected": "The estimate changes when rates rise because buyers switch suppliers who stock R-32.",
+    "accepted": "The estimate changes when rates rise.",
+    "explanation": "Avoid burying the relationship in dependent clauses.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": "G-05",
+    "rejected": "Prices changed, and local rules remained in force.",
+    "accepted": "Prices changed.",
+    "explanation": "Separate unrelated facts.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": "G-06",
+    "rejected": "The condition field stores the grade.",
+    "accepted": "The record gives the refrigerant grade.",
+    "explanation": "Name the fact rather than how it is stored.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": "G-07",
+    "rejected": "The proposal was approved yesterday.",
+    "accepted": "The agency approved the proposal yesterday.",
+    "explanation": "Name who made the decision.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": "G-08",
+    "rejected": "The price includes the cylinder and the refrigerant that the supplier stocks for customers who order online and need a comparable weight when the other seller lists a smaller cylinder that costs less to buy before tax and shipping.",
+    "accepted": "The price includes the cylinder and the refrigerant.",
+    "explanation": "Give the main price fact room to stand alone.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": "C-01",
+    "rejected": "The price always falls in December.",
+    "accepted": "The price fell in December 2025.",
+    "explanation": "A universal claim needs evidence at that scope.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": "SEO-01",
+    "rejected": "That is the US median for a 25 lb cylinder.",
+    "accepted": "R-410A cost a median $10.40 per pound in the US for new 25 lb cylinders.",
+    "explanation": "The sentence should name the entity when it carries a benchmark.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": "SEO-02",
+    "rejected": "R-410A at $10.40 per pound in the US.",
+    "accepted": "R-410A costs $10.40 per pound in the US.",
+    "explanation": "The price needs a finite predicate.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": "SEO-03",
+    "rejected": "R-410A has a value of 10.40.",
+    "accepted": "R-410A costs $10.40 per pound.",
+    "explanation": "The price needs a meaningful unit.",
+    "expected_severity": "warning",
+    "role": "key-fact"
+  },
+  {
+    "rule": "SEO-04",
+    "rejected": "R-454B costs 25% more.",
+    "accepted": "R-454B costs 25% more per pound than R-410A.",
+    "explanation": "Name the comparison target.",
+    "expected_severity": "warning",
+    "role": "prose"
+  },
+  {
+    "rule": null,
+    "rejected": null,
+    "accepted": "R-32 is difluoromethane.",
+    "explanation": "Definitions can stand alone without a number.",
+    "expected_severity": null,
+    "role": "prose",
+    "expected_facts": [
+      {
+        "subject": "R-32",
+        "predicate": "be",
+        "object": "difluoromethane"
+      }
+    ]
+  },
+  {
+    "rule": null,
+    "rejected": null,
+    "accepted": "Enter the cylinder weight in pounds.",
+    "explanation": "An imperative has an understood reader subject.",
+    "expected_severity": null,
+    "role": "prose",
+    "expected_facts": []
+  },
+  {
+    "rule": null,
+    "rejected": null,
+    "accepted": "At 32 °F, R-134a has a saturation pressure of 27.8 psig.",
+    "explanation": "Chemical identifiers and a decimal pressure value are distinct.",
+    "expected_severity": null,
+    "role": "prose",
+    "expected_facts": [
+      {
+        "subject": "R-134a",
+        "value": "27.8",
+        "unit": "psig"
+      }
+    ]
+  },
+  {
+    "rule": null,
+    "rejected": null,
+    "accepted": "Cylinder size: 25 lb",
+    "explanation": "A descriptive heading can contain a label and colon.",
+    "expected_severity": null,
+    "role": "heading",
+    "expected_facts": []
+  },
+  {
+    "rule": null,
+    "rejected": null,
+    "accepted": "Condition: New",
+    "explanation": "A formatted label is a control.",
+    "expected_severity": null,
+    "role": "ui",
+    "expected_facts": []
+  },
+  {
+    "rule": null,
+    "rejected": null,
+    "accepted": "R-410A costs more than R-32 when the dated offers are comparable.",
+    "explanation": "An ordinary grammatical contrast is valid.",
+    "expected_severity": null,
+    "role": "prose",
+    "expected_facts": []
+  }
+]

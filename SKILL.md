@@ -34,7 +34,7 @@ This skill exists because of one piece of editorial feedback that kept recurring
 
 For factual public website pages, read [SEO writing and extractable facts](references/seo-fact-extractability.md). Make important facts independently extractable: named entity, specific predicate, value or object, and relevant scope. Do not sacrifice natural grammar or factual accuracy to force every sentence into a triple.
 
-Before declaring website copy complete, run the existing surface preflight and `python scripts/plainlint.py rendered.html --seo` against rendered output. Fix hard errors; review warnings and record justified exceptions. Do not weaken rules to pass tests. If the checker is unavailable, state that the gate was not run. General creative writing retains the original editorial mode.
+Before declaring website copy complete, run the surface preflight and `plainlint audit rendered.html --profile seo` against rendered output. Follow the [installation and gate reference](references/plainlint.md). Fix hard errors; review warnings and record justified exceptions. Do not weaken rules to pass tests. If the checker is unavailable, state that the gate was not run. General creative writing retains the original editorial mode.
 
 ## What this skill is NOT
 
