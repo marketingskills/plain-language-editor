@@ -118,3 +118,7 @@ It pairs well with a humanizer pass: run the humanizer for surface AI vocabulary
 ## License
 
 MIT. Use freely, modify, redistribute. A community skill for the marketing skills ecosystem. Existing voice-preservation guidance drew from [no-ai-slop](https://github.com/petergyang/no-ai-slop) by Peter Yang (MIT). The new 120-pattern catalogue comes from [FeedHive/ai-slop-detector](https://github.com/FeedHive/ai-slop-detector) (MIT); see [its license and provenance](patterns/SOURCE.md).
+
+## Offline editorial gate
+
+Use the [SEO authoring contract](references/seo-fact-extractability.md) for factual public websites. The [Plainlint manual](references/plainlint.md) covers installation, frozen model dependencies, site configuration, rules, regression fixtures and rendered-page CI.
