@@ -1,0 +1,2 @@
+-r requirements-nlp.txt
+sentence-transformers==3.4.1
