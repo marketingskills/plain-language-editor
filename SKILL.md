@@ -46,6 +46,47 @@ Picture one specific person: smart, busy, not an expert in this topic, reading a
 
 **Naturalness is a separate test from readability.** Simple words and short sentences are not enough if the grammar still mirrors a database, API, software schema, or set of fields. The reader should not have to decode how the source data was structured. Write the way a person would explain the fact aloud.
 
+## Mandatory first-pass comprehension test
+
+Brevity, readability, comprehension and naturalness are different goals. A short sentence can still be hard to understand. The reader should understand each sentence on the first reading, without reconstructing the grammar or supplying missing context. Prefer the shortest **natural, immediately understandable** version, not the fewest words. If two ordinary sentences are easier to read than one compressed sentence, use two.
+
+Watch for these failure modes, even when the words are short and the reading-age score is low:
+
+- **Semantic compression:** several claims or examples packed into one sentence. Separate the claims and make their relationships explicit.
+- **Interrupted syntax:** a long parenthesis or embedded list separates a subject from its verb, or a verb from its object. Complete the main thought first. Give examples in a separate sentence when useful.
+- **Syntactic indirection:** constructions such as "the slips are the kind only a native speaker catches" make the reader work backwards to recover a simple actor and action. Put the actor and action first.
+- **Unnatural collocations:** technically grammatical combinations that a person would rarely say, such as "a first job can be small". Use ordinary combinations of words rather than inventive phrasing.
+- **Missing shared context:** expressions such as "the newer languages" assume the reader knows which languages or what changed. Name the referent, or ask the author to clarify it.
+- **Low predictability:** a sentence takes unexpected grammatical turns for stylistic variety. Prefer a conventional sentence structure that carries the reader directly to the point.
+
+### Example: short but dense sales copy
+
+Before:
+
+> In the newer languages the slips (stress on the wrong syllable, a mangled name, an accent the agent can't follow) are the kind only a native speaker catches.
+
+Better:
+
+> Native speakers can help spot pronunciation errors and problems understanding accents.
+
+The edit puts the actor and action together, removes the interrupting list, uses familiar words and avoids an unsupported claim that only native speakers can detect errors. If the individual examples matter, retain them in a separate sentence. If the source actually distinguishes recently added languages, preserve that qualifier once its meaning is established.
+
+Before:
+
+> A first job can be small: native speakers rate your agent in one language.
+
+Better:
+
+> We can start by asking native speakers to assess your voice agent in one language.
+
+The edit names who does what instead of asking the reader to interpret an abstract observation about job size. Do not invent a testing method or deliverable.
+
+### How to check
+
+Read the sentence once at normal reading speed. Can you immediately say who did what, to what, and under which conditions? Is every reference clear from the preceding text? Did the sentence make you stop, backtrack, or hold an unfinished clause in memory? Would a person familiar with the subject naturally say it this way?
+
+If any sentence fails, rewrite it for first-pass understanding before cutting words or polishing its style. Preserve factual scope and important examples; do not make unsupported claims more confident. In detect-only mode, quote the troublesome construction, explain the specific reading burden and suggest a meaning-preserving fix. These are contextual editorial checks, not automatic bans or an AI-authorship test.
+
 ## The seven moves
 
 Apply these in order. The first two are about the whole document; the rest are sentence-level.
@@ -54,7 +95,7 @@ Apply these in order. The first two are about the whole document; the rest are s
 
 Before editing a single sentence, answer in plain words: **What is the one thing this document is trying to say, and what are the 3-5 points that hold it up?** Write that as a dot-point outline, the way you would in school. If you cannot find the spine, the document does not have one yet, and no amount of sentence polishing will save it. Say so.
 
-Then cut. AI drafts are routinely two to four times longer than they need to be. A good default assumption: **this should be half, maybe a quarter, of its current length.** Length is not depth. A reader trusts a short, clear document more than a long, hedged one.
+Then cut. AI drafts are routinely two to four times longer than they need to be. Never cut words at the expense of first-pass comprehension or natural grammar. A good default assumption: **this should be half, maybe a quarter, of its current length.** Length is not depth. A reader trusts a short, clear document more than a long, hedged one.
 
 > Feedback in the wild: *"I can't really see the structure or the main points. Maybe start with an outline, like one does in Year 10, with dot points about the thrust of this. I suspect this should be half or a quarter of the length it is currently."*
 
@@ -294,10 +335,10 @@ For an edit:
 
 1. **Read the whole text first.** Don't edit yet. Find the spine (move 1), note contradictions (move 7), and note 3-5 voice signals to protect (vocabulary, cadence, bluntness, humor, digressions).
 2. **Present the outline you found** as plain dot points, plus your honest read on length ("this can lose about half"). If you couldn't find a spine, say that before going further.
-3. **Run the seven moves top to bottom first.** They are the primary pass: comprehension, subject/verb clarity, jargon, parsing, truth, consistency.
+3. **Run the mandatory first-pass comprehension test and the seven moves top to bottom first.** They are the primary pass: comprehension, subject/verb clarity, jargon, parsing, truth, consistency.
 4. **Then run the second pass**: read the full generated pattern reference when available; find actionable patterns and clusters without treating every example as a ban. Preserve the voice signals from step 1. An optional CLI preflight cannot replace this editorial review.
 5. **List every claim you couldn't verify and every contradiction you found** as questions for the author. Do not silently resolve them.
-6. **Re-read the result aloud** (move 5). Fix anything you stumble on, and check it still sounds like the same person who wrote the draft.
+6. **Re-read the result aloud** (move 5) and repeat the first-pass comprehension test. Fix anything you stumble on, and check it still sounds like the same person who wrote the draft.
 7. **Report what you cut and why**, especially big structural cuts, so the author can push back.
 
 ## Output format
